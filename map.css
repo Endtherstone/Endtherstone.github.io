@@ -78,3 +78,70 @@ div.ol-mouse-position {
     display: inline-block;
     margin-left: -20px;
 }
+
+/* Liquid-glass map overlays; generated world tiles remain untouched. */
+.marker-list, .marker-detail {
+    border: 1px solid rgba(255,255,255,.72) !important;
+    background: linear-gradient(145deg,rgba(250,255,252,.86),rgba(225,243,235,.72)) !important;
+    color: #18382e !important;
+    box-shadow: 0 20px 64px rgba(24,57,47,.20), inset 0 1px rgba(255,255,255,.92) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(1.5);
+    backdrop-filter: blur(26px) saturate(1.5);
+}
+.marker-list { border-radius: 20px !important; background:radial-gradient(130% 75% at 0% 0%,rgba(255,255,255,.54),transparent 72%),linear-gradient(145deg,rgba(255,255,255,.46),rgba(236,249,243,.32) 48%,rgba(219,240,231,.26)) !important; box-shadow:0 20px 64px rgba(24,57,47,.16),inset 0 1px rgba(255,255,255,.82),inset 0 -1px rgba(255,255,255,.22) !important; -webkit-backdrop-filter:blur(32px) saturate(1.7); backdrop-filter:blur(32px) saturate(1.7); }
+.marker-list strong { color:#204c3d; }
+.marker-list button { color:#24483d; border-color:rgba(40,92,75,.12); }
+.marker-list button:hover { background:rgba(255,255,255,.72); }
+.marker-list .category { color:#617b70; }
+.marker-detail { background:radial-gradient(130% 75% at 0% 0%,rgba(255,255,255,.56),transparent 72%),linear-gradient(145deg,rgba(255,255,255,.48),rgba(236,249,243,.34) 48%,rgba(219,240,231,.28)) !important; box-shadow:0 22px 64px rgba(24,57,47,.18),inset 0 1px rgba(255,255,255,.86),inset 0 -1px rgba(255,255,255,.24) !important; -webkit-backdrop-filter:blur(32px) saturate(1.7); backdrop-filter:blur(32px) saturate(1.7); }
+.marker-detail .marker-detail-close,.marker-detail .marker-detail-actions button.secondary { border:1px solid rgba(255,255,255,.64) !important; background:rgba(255,255,255,.38) !important; box-shadow:inset 0 1px rgba(255,255,255,.68); }
+.marker-detail .place-photo-placeholder { border:1px solid rgba(255,255,255,.4); background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(226,236,246,.22)) !important; color:#596970; }
+.marker-detail .coordinate-chip { border:1px solid rgba(255,255,255,.42); background:rgba(255,255,255,.34) !important; }
+.road-toggle { position:fixed; z-index:1500; top:58px; left:14px; display:flex; align-items:center; gap:8px; min-height:42px; padding:7px 12px; border:1px solid rgba(255,255,255,.66); border-radius:16px; background:linear-gradient(145deg,rgba(255,255,255,.48),rgba(231,247,239,.30)); color:#204c3d; box-shadow:0 12px 32px rgba(24,57,47,.15),inset 0 1px rgba(255,255,255,.82),inset 0 -1px rgba(255,255,255,.22); -webkit-backdrop-filter:blur(30px) saturate(1.7); backdrop-filter:blur(30px) saturate(1.7); font:700 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; cursor:pointer; transition:transform .18s ease,box-shadow .18s ease,background .18s ease; }
+.road-toggle:hover { transform:translateY(-1px); background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(231,247,239,.40)); box-shadow:0 15px 36px rgba(24,57,47,.17),inset 0 1px rgba(255,255,255,.88); }
+.road-toggle:active { transform:scale(.98); }
+.road-toggle:focus-visible,.road-panel button:focus-visible,.road-panel input:focus-visible { outline:2px solid rgba(18,132,255,.8); outline-offset:2px; }
+.road-toggle-icon { color:#16866a; font-size:20px; line-height:1; }
+.road-toggle-count { min-width:20px; padding:2px 6px; border-radius:9px; background:rgba(40,128,99,.12); color:#247452; text-align:center; font-size:11px; }
+.road-panel { display:none; position:fixed; z-index:1500; top:108px; left:14px; width:min(290px,calc(100vw - 370px)); min-width:220px; max-height:calc(100vh - 126px); overflow:auto; padding:14px; border:1px solid rgba(255,255,255,.68) !important; border-radius:24px; background:radial-gradient(130% 75% at 0% 0%,rgba(255,255,255,.55),transparent 72%),linear-gradient(145deg,rgba(255,255,255,.48),rgba(236,249,243,.34) 48%,rgba(219,240,231,.28)) !important; color:#18382e !important; box-shadow:0 24px 68px rgba(24,57,47,.18),inset 0 1px rgba(255,255,255,.84),inset 0 -1px rgba(255,255,255,.24) !important; -webkit-backdrop-filter:blur(32px) saturate(1.7) contrast(1.03); backdrop-filter:blur(32px) saturate(1.7) contrast(1.03); isolation:isolate; font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+.road-panel::before { content:""; position:absolute; z-index:0; inset:1px; border-radius:inherit; background:linear-gradient(142deg,rgba(255,255,255,.22),transparent 25%,transparent 72%,rgba(255,255,255,.08)); pointer-events:none; }
+.road-panel > * { position:relative; z-index:1; }
+@keyframes road-panel-in { from { opacity:0; transform:translateY(9px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes road-row-in { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+.road-panel.is-open { display:block; animation:road-panel-in .46s cubic-bezier(.22,1,.36,1) both; }
+.road-panel.is-closing { display:block; pointer-events:none; animation:road-panel-out .32s cubic-bezier(.32,0,.67,0) both; }
+@keyframes road-panel-out { from { opacity:1; filter:blur(0); transform:translateY(0) scale(1); } to { opacity:0; filter:blur(14px); transform:translateY(5px) scale(.965); } }
+.road-panel .road-panel-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px; }
+.road-panel h2 { margin:0; color:#204c3d; font-size:18px; letter-spacing:-.35px; text-shadow:0 1px rgba(255,255,255,.65); }
+.road-panel .road-subtitle { margin:3px 0 0; color:#617b70; font-size:12px; }
+.road-panel #road-close { min-width:32px; width:32px; min-height:32px; padding:2px; border:0; border-radius:50%; font-size:21px; line-height:1; }
+.road-panel .road-row { display:flex; align-items:center; gap:8px; padding:8px; border-top:1px solid rgba(40,92,75,.10); cursor:pointer; transition:background .16s ease,transform .16s ease,border-radius .16s ease; }
+.road-panel.is-open .road-row { animation:road-row-in .2s ease both; }
+.road-panel.is-open .road-row:nth-child(2) { animation-delay:.025s; }
+.road-panel.is-open .road-row:nth-child(3) { animation-delay:.05s; }
+.road-panel.is-open .road-row:nth-child(4) { animation-delay:.075s; }
+.road-panel.is-open .road-row:nth-child(5) { animation-delay:.1s; }
+.road-panel .road-row:hover { background:rgba(255,255,255,.46); border-radius:11px; box-shadow:inset 0 1px rgba(255,255,255,.64); transform:translateX(2px); }
+.road-panel .road-swatch { width:22px; height:5px; flex:none; border-radius:8px; }
+.road-panel .road-name { min-width:0; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#315b4b; font-weight:650; }
+.road-panel .road-count { color:#6b887d; font-size:11px; }
+.road-panel input,.road-panel button { box-sizing:border-box; min-height:38px; padding:8px 10px; border:1px solid rgba(255,255,255,.78); border-radius:13px; background:rgba(255,255,255,.55); color:#24483d; box-shadow:inset 0 1px rgba(255,255,255,.72),0 1px 2px rgba(24,57,47,.05); font:inherit; }
+.road-panel input[type=text] { width:100%; }
+.road-panel input[type=color] { width:44px; padding:4px; }
+.road-panel button { cursor:pointer; font-weight:700; }
+.road-panel button:hover { background:rgba(255,255,255,.86); }
+.road-panel .road-actions { display:flex; gap:8px; margin:8px 0; }
+.road-panel .road-actions button { flex:1; }
+.road-panel .road-actions .primary { border-color:rgba(255,255,255,.36); background:linear-gradient(145deg,#239c7c,#14775f); color:#fff; box-shadow:0 5px 14px rgba(20,119,95,.22),inset 0 1px rgba(255,255,255,.3); }
+.road-panel .road-hint { display:block; color:#58766b; font-size:11px; line-height:1.45; }
+.road-panel .road-empty { padding:8px 0; color:#6b887d; font-size:12px; }
+@media(prefers-reduced-motion:reduce) {
+    .road-toggle,.road-toggle-icon,.road-panel .road-row { transition-duration:.01ms !important; }
+    .road-panel.is-open,.road-panel.is-open .road-row { animation-duration:.01ms !important; animation-delay:0ms !important; }
+}
+@media(max-width:640px) {
+    .road-toggle { z-index:2500; top:54px; left:10px; }
+    .road-panel { z-index:2500; top:104px; right:auto; bottom:auto; left:10px; width:min(250px,calc(100vw - 20px)); min-width:0; max-height:38vh; padding:11px; border-radius:20px; }
+    .road-panel .road-row { padding:5px 7px; }
+    .marker-list { bottom:10px !important; left:10px !important; width:min(210px,calc(100vw - 20px)) !important; }
+}

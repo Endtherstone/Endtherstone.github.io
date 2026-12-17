@@ -8,44 +8,46 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-dark: #020617; --bg-light: #0f172a; 
-            --card-bg: rgba(30, 41, 59, 0.7); 
-            --primary: #38bdf8; --primary-glow: rgba(56, 189, 248, 0.4);
-            --warning: #fbbf24; --danger: #f87171; --success: #34d399; 
-            --text: #f8fafc; --text-muted: #94a3b8;
+            --bg-dark: #f3f6f1; --bg-light: #e8f0e5;
+            --card-bg: rgba(255, 255, 255, 0.78);
+            --primary: #477c4e; --primary-glow: rgba(97, 153, 93, 0.22);
+            --warning: #9a671c; --danger: #ad5148; --success: #4e8855;
+            --text: #1d281f; --text-muted: #657166;
         }
 
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
             font-family: 'Prompt', sans-serif; 
-            background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-dark) 100%);
+            background: radial-gradient(ellipse at 50% -15%, #dcebd7 0%, transparent 48%), linear-gradient(135deg, var(--bg-light) 0%, var(--bg-dark) 100%);
             color: var(--text);
             margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center;
-            min-height: 100vh;
+            min-height: 100vh; transition: background .35s ease;
         }
 
-        .container { max-width: 500px; width: 100%; margin-top: 20px; }
+        .container { max-width: 760px; width: 100%; margin-top: 20px; }
         
         header { text-align: center; margin-bottom: 30px; }
-        header h1 { font-size: 2.5rem; margin: 0; color: #fff; text-shadow: 0 0 15px var(--primary-glow); letter-spacing: 1px; }
+        header h1 { font-size: clamp(2.1rem, 6vw, 3.25rem); margin: 0; color: var(--text); text-shadow: none; letter-spacing: -.055em; }
         header h1 span { color: var(--primary); }
         .subtitle { margin: 8px 0 0 0; color: var(--text-muted); font-size: 0.95rem; font-weight: 300; }
+        .back-home { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 17px; padding: 8px 14px; border: 1px solid rgba(53,79,57,.13); border-radius: 999px; color: #47634a; background: rgba(255,255,255,.62); font-size: .82rem; text-decoration: none; box-shadow: 0 4px 14px rgba(42,66,43,.045); transition: .2s ease; }
+        .back-home:hover { background: #fff; transform: translateY(-1px); }
 
         /* --- ปุ่มเปิดคู่มือตัวเต็ม --- */
         .full-guide-btn {
-            background: rgba(56, 189, 248, 0.05); border: 1px dashed var(--primary);
+            background: rgba(255,255,255,.66); border: 1px solid rgba(60,94,64,.14);
             color: var(--primary); width: 100%; padding: 14px; border-radius: 14px;
             font-family: 'Prompt', sans-serif; font-size: 0.95rem; font-weight: 500;
-            cursor: pointer; margin-bottom: 25px; transition: all 0.3s ease;
+            cursor: pointer; margin-bottom: 25px; transition: all 0.3s ease; box-shadow: 0 8px 25px rgba(42,66,43,.06); backdrop-filter: blur(18px);
             display: flex; align-items: center; justify-content: center; gap: 10px;
         }
-        .full-guide-btn:hover { background: rgba(56, 189, 248, 0.15); box-shadow: 0 0 15px var(--primary-glow); transform: translateY(-2px); }
+        .full-guide-btn:hover { background: rgba(255,255,255,.94); box-shadow: 0 10px 28px rgba(42,66,43,.12); transform: translateY(-2px); }
 
         /* --- แถบ Progress บอกสถานะ --- */
         .progress-container { display: flex; justify-content: space-between; margin-bottom: 30px; position: relative; padding: 0 10px; }
         .progress-bar-line { position: absolute; top: 50%; left: 10px; right: 10px; transform: translateY(-50%); height: 3px; background: rgba(255,255,255,0.1); z-index: 1; border-radius: 10px; }
         .progress-line-active { position: absolute; top: 50%; left: 10px; transform: translateY(-50%); height: 3px; background: var(--primary); width: 0%; z-index: 2; transition: 0.4s ease; border-radius: 10px; box-shadow: 0 0 10px var(--primary-glow); }
-        .progress-step { width: 38px; height: 38px; background: #0f172a; border: 2px solid rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; z-index: 3; transition: all 0.3s; font-size: 1rem; color: var(--text-muted); }
+        .progress-step { width: 38px; height: 38px; background: #fff; border: 2px solid rgba(48,76,51,.16); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; z-index: 3; transition: all 0.3s; font-size: 1rem; color: var(--text-muted); }
         .progress-step.active { border-color: var(--primary); color: var(--primary); box-shadow: 0 0 15px var(--primary-glow); }
         .progress-step.completed { border-color: var(--success); color: #000; background: var(--success); box-shadow: 0 0 15px rgba(52, 211, 153, 0.4); }
 
@@ -53,58 +55,68 @@
         .panel { 
             background: var(--card-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
             border-radius: 24px; padding: 28px; margin-bottom: 20px; display: none; 
-            border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 20px 40px rgba(0,0,0,0.4); 
+            border: 1px solid rgba(255,255,255,.85); box-shadow: 0 18px 48px rgba(37,62,40,.09), inset 0 1px 0 rgba(255,255,255,.9);
         }
         .panel.active { display: block; animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        .panel-title { font-size: 1.2rem; font-weight: 600; color: #fff; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px; }
+        .panel-title { font-size: 1.2rem; font-weight: 600; color: #29362a; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(40,65,43,.12); padding-bottom: 12px; }
         .panel-title i { color: var(--primary); font-size: 1.4rem; }
         
         /* --- วิดีโอและรูปภาพประกอบ --- */
-        .media-container { background: rgba(0,0,0,0.3); padding: 10px; border-radius: 16px; margin: 15px 0; border: 1px solid rgba(255,255,255,0.05); }
+        .media-container { background: rgba(226,235,224,.62); padding: 10px; border-radius: 18px; margin: 15px 0; border: 1px solid rgba(255,255,255,.8); }
         .tutorial-img { width: 100%; border-radius: 10px; display: block; margin-bottom: 10px; }
         .tutorial-img:last-child { margin-bottom: 0; }
         .video-box { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; background: #000; }
         .video-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 
         /* --- ข้อความและกล่องแจ้งเตือน --- */
-        .instruction-text { font-size: 0.95rem; line-height: 1.7; color: #cbd5e1; margin: 0 0 15px 0; font-weight: 300; }
-        .instruction-text b { color: #fff; font-weight: 500; }
+        .instruction-text { font-size: 0.95rem; line-height: 1.75; color: #5b665c; margin: 0 0 15px 0; font-weight: 300; }
+        .instruction-text b { color: #253329; font-weight: 600; }
         
-        .alert-zone { background: linear-gradient(to right, rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.05)); border-left: 4px solid var(--danger); padding: 15px; border-radius: 0 12px 12px 0; margin-bottom: 18px; }
-        .alert-zone ul { margin: 0; padding-left: 20px; font-size: 0.9rem; color: #fecaca; line-height: 1.6; }
+        .alert-zone { background: linear-gradient(to right, rgba(194,91,76,.11), rgba(194,91,76,.045)); border-left: 4px solid var(--danger); padding: 15px; border-radius: 0 14px 14px 0; margin-bottom: 18px; }
+        .alert-zone ul { margin: 0; padding-left: 20px; font-size: 0.9rem; color: #70433f !important; line-height: 1.7; }
+        .alert-zone p { color: #70433f !important; }
         .alert-zone li { margin-bottom: 5px; }
         
-        .highlight-box { background: linear-gradient(to right, rgba(251, 191, 36, 0.15), rgba(251, 191, 36, 0.05)); border-left: 4px solid var(--warning); padding: 15px; border-radius: 0 12px 12px 0; margin-bottom: 18px; }
+        .highlight-box { background: linear-gradient(to right, rgba(196,148,66,.13), rgba(196,148,66,.045)); border-left: 4px solid #b6863b; padding: 15px; border-radius: 0 14px 14px 0; margin-bottom: 18px; }
         .highlight-box h5 { margin: 0 0 8px 0; color: var(--warning); font-size: 1rem; font-weight: 500; }
-        .highlight-box p { margin: 0; font-size: 0.9rem; color: #fef3c7; line-height: 1.6; }
+        .highlight-box p { margin: 0; font-size: 0.9rem; color: #5d4b2c !important; line-height: 1.7; }
 
         /* --- ปุ่มนำทาง --- */
         .btn-nav {
             width: 100%; padding: 16px; border-radius: 14px; border: none;
-            background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff;
+            background: linear-gradient(135deg, #477c4e, #315f3d); color: #fff;
             font-family: 'Prompt', sans-serif; font-size: 1.05rem; font-weight: 500; cursor: pointer; transition: all 0.3s ease;
             display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px;
         }
-        .btn-nav:disabled { background: #1e293b; color: #64748b; cursor: not-allowed; box-shadow: none; border: 1px solid rgba(255,255,255,0.05); }
+        .btn-nav:disabled { background: #e3e9e1; color: #838d82; cursor: not-allowed; box-shadow: none; border: 1px solid rgba(53,79,57,.08); }
         .btn-nav:not(:disabled):hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(14, 165, 233, 0.4); }
         
-        .btn-play { background: linear-gradient(135deg, #10b981, #059669); font-size: 1.1rem; font-weight: 600; }
-        .btn-play:not(:disabled):hover { box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4); }
+        .btn-play { background: linear-gradient(135deg, #5a9361, #315f3d); font-size: 1.1rem; font-weight: 600; }
+        .btn-play:not(:disabled):hover { box-shadow: 0 10px 25px rgba(49,95,61,.25); }
 
         /* --- หน้าต่างโหมดคู่มือตัวเต็ม --- */
-        .full-guide-view { display: none; background: var(--card-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 24px; padding: 30px; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .full-guide-view { display: none; background: var(--card-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius: 26px; padding: 30px; border: 1px solid rgba(255,255,255,.86); box-shadow: 0 18px 48px rgba(37,62,40,.09), inset 0 1px 0 rgba(255,255,255,.9); }
         .full-guide-view.active { display: block; animation: slideUp 0.5s ease; }
-        .close-guide-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 100%; padding: 14px; border-radius: 14px; font-family: 'Prompt', sans-serif; font-weight: 500; cursor: pointer; margin-top: 25px; transition: 0.3s; }
-        .close-guide-btn:hover { background: rgba(255,255,255,0.2); }
+        .close-guide-btn { background: rgba(255,255,255,.7); border: 1px solid rgba(53,79,57,.14); color: #38533b; width: 100%; padding: 14px; border-radius: 999px; font-family: 'Prompt', sans-serif; font-weight: 500; cursor: pointer; margin-top: 25px; transition: 0.3s; }
+        .close-guide-btn:hover { background: #fff; }
+
+        #fullGuideZone h2, #fullGuideZone h3 { color: var(--text) !important; }
+        #fullGuideZone h3 { color: var(--primary) !important; }
 
         #tiktok-warn { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(2,6,23,0.95); backdrop-filter: blur(5px); z-index: 9999; padding: 40px 20px; text-align: center; }
         .warn-box { background: var(--card-bg); padding: 40px 30px; border-radius: 24px; border: 1px solid #3b82f6; margin-top: 50px; box-shadow: 0 0 30px rgba(59, 130, 246, 0.3); }
         
         #toast { visibility: hidden; position: fixed; top: 30px; left: 50%; transform: translateX(-50%) translateY(-20px); background: rgba(255,255,255,0.95); color: #000; padding: 12px 25px; border-radius: 50px; font-weight: 600; z-index: 1000; box-shadow: 0 10px 25px rgba(0,0,0,0.5); transition: all 0.3s ease; opacity: 0; }
         #toast.show { visibility: visible; transform: translateX(-50%) translateY(0); opacity: 1; }
+        @media (max-width: 600px) {
+            body { padding: 14px; }
+            .container { margin-top: 10px; }
+            .panel, .full-guide-view { padding: 20px; border-radius: 22px; }
+            header { margin-bottom: 24px; }
+        }
     </style>
 </head>
 <body>
@@ -119,8 +131,9 @@
 
     <div class="container" id="mainContainer">
         <header>
+            <a class="back-home" href="index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> กลับหน้าเมือง</a>
             <h1>เมือง<span>ปิ๊ใหม่</span></h1>
-            <p class="subtitle">เซิร์ฟปิด 22:00 น. | เปิดตามใจแอดมิน</p>
+            <p class="subtitle">คู่มือเข้าเมือง · Minecraft Bedrock</p>
         </header>
 
         <button class="full-guide-btn" onclick="openFullGuide()">
@@ -138,20 +151,11 @@
 
             <div class="panel active" id="panel1">
                 <div class="panel-title"><i class="fas fa-server"></i> STEP 1: เพิ่มเซิร์ฟเวอร์</div>
-                <p class="instruction-text">
-                    เปิดเกม Minecraft บนมือถือหรือคอมพิวเตอร์ของคุณ แล้วทำตามลำดับในรูปภาพด้านล่างนี้เลยครับ:
-                </p>
-                <div class="media-container">
-                    <img src="1s.jpg" class="tutorial-img" alt="กดปุ่ม Play และเลือกแถบ Servers">
-                    <img src="2s.jpg" class="tutorial-img" alt="เลื่อนลงมาล่างสุดแล้วกดปุ่ม Add Server">
-                    <img src="3s.jpg" class="tutorial-img" alt="กรอก IP และ Port ในช่องที่กำหนด">
-                    <img src="4s.jpg" class="tutorial-img" alt="กรอกตามนี้">
-                </div>
                 <div class="highlight-box">
                     <h5><i class="fas fa-copy"></i> ข้อมูลเซิร์ฟเวอร์ (ระบบจะก๊อปให้อัตโนมัติหน้าสุดท้าย)</h5>
                     <p>• <b>Server Name:</b> เมืองปิ๊ใหม่<br>
-                       • <b>Server Address (IP):</b> 147.185.221.223<br>
-                       • <b>Port:</b> 12004</p>
+                       • <b>Server Address (IP):</b> lr-realm.tun.ply.gg<br>
+                       • <b>Port:</b> 19132</p>
                 </div>
                 <button class="btn-nav" id="btnNext1" onclick="nextPanel(2)" disabled>
                     อ่านวิธีแอดเซิร์ฟเรียบร้อย (<span class="countdown">5</span>s)
@@ -223,10 +227,9 @@
             <h3 style="color: var(--primary); font-size: 1.1rem;"><i class="fas fa-plus-square"></i> 1. วิธีเพิ่มเซิร์ฟเวอร์</h3>
             <p class="instruction-text">เปิดเกมเลือกแผง Servers เลื่อนลงล่างสุดกด Add Server ใส่ข้อมูล:</p>
             <p class="instruction-text" style="background: rgba(0,0,0,0.3); padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); text-align:center;">
-                <b>Server Address:</b> <span style="color:var(--primary);">147.185.221.223</span><br>
-                <b>Port:</b> <span style="color:var(--primary);">12004</span>
+                <b>Server Address:</b> <span style="color:var(--primary);">lr-realm.tun.ply.gg</span><br>
+                <b>Port:</b> <span style="color:var(--primary);">19132</span>
             </p>
-            <div class="media-container"><img src="1s.jpg" class="tutorial-img"><img src="2s.jpg" class="tutorial-img"><img src="3s.jpg" class="tutorial-img"><img src="4s.jpg" class="tutorial-img"></div>
 
             <h3 style="color: var(--primary); font-size: 1.1rem; margin-top: 30px;"><i class="fas fa-walking"></i> 2. การเดินทางเข้าสู่เมือง</h3>
             <div class="alert-zone" style="border-left-color: var(--warning); background: linear-gradient(to right, rgba(251, 191, 36, 0.15), rgba(251, 191, 36, 0.05));">
@@ -267,7 +270,7 @@
             document.getElementById('tiktok-warn').style.display = 'block';
         }
 
-        const SERVER = { ip: "147.185.221.223", port: 12004, name: "เมืองปิ๊ใหม่" };
+        const SERVER = { ip: "lr-realm.tun.ply.gg", port: 19132, name: "เมืองปิ๊ใหม่" };
         const totalSteps = 3;
 
         function startTimer(buttonId, seconds) {
