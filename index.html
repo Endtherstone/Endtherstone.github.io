@@ -1,385 +1,61 @@
-<!doctype html>
-<html lang="th">
+<!DOCTYPE html>
+<html>
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f6f3">
-  <meta name="description" content="เมืองปิ๊ใหม่ เมือง Minecraft Bedrock ที่เติบโตจากไอเดียของทุกคน สำรวจเมือง เปิดแผนที่ และเข้าร่วมได้ที่นี่">
-  <title>เมืองปิ๊ใหม่ — Endtherstone</title>
-  <link rel="icon" href="assets/images/channels4-profile-1-96x96.jpg" type="image/jpeg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #f4f6f3;
-      --surface: rgba(255,255,255,.76);
-      --ink: #1c241e;
-      --muted: #727b73;
-      --line: rgba(29,48,34,.12);
-      --accent: #4b8058;
-      --green: #315f3d;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; min-width: 320px; color: var(--ink); background: radial-gradient(ellipse at 50% -12%, rgba(210,229,202,.68), transparent 42%), var(--bg); font-family: 'Prompt', sans-serif; }
-    a { color: inherit; }
-    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
-    header { position: sticky; top: 0; z-index: 5; padding: 13px 0; background: rgba(248,250,247,.4); border-bottom: 1px solid rgba(29,48,34,.07); backdrop-filter: blur(24px) saturate(155%); -webkit-backdrop-filter: blur(24px) saturate(155%); }
-    .nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 600; letter-spacing: .01em; }
-    .brand img { width: 40px; height: 40px; object-fit: cover; border: 1px solid rgba(255,255,255,.7); border-radius: 12px; box-shadow: 0 3px 12px rgba(22,52,29,.12); }
-    .brand small { display: block; color: var(--muted); font-size: 11px; line-height: 1.25; font-weight: 400; }
-    .nav-links { display: flex; align-items: center; gap: 26px; }
-    .nav-links a { color: #525d54; text-decoration: none; font-size: 13px; transition: color .18s ease, background .18s ease, box-shadow .2s ease; }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-links .nav-cta { color: #fff; background: #315f3d; border: 1px solid rgba(255,255,255,.34); padding: 9px 17px; border-radius: 999px; font-weight: 500; box-shadow: 0 5px 16px rgba(49,95,61,.2); }
-    .nav-links .nav-cta:hover { color: #fff; background: #3d754a; box-shadow: 0 6px 22px rgba(49,95,61,.29); }
-    main { padding-top: 26px; }
-    .hero { --light-x: 50%; --light-y: 50%; position: relative; min-height: clamp(470px, 57vw, 650px); display: flex; align-items: flex-end; isolation: isolate; overflow: hidden; border: 1px solid rgba(255,255,255,.78); border-radius: 30px; background: #b7c5ad; box-shadow: 0 26px 76px rgba(35,58,39,.17), 0 2px 8px rgba(35,58,39,.06); transition: box-shadow .45s ease, border-color .45s ease; }
-    .hero:hover { border-color: #fff; box-shadow: 0 30px 86px rgba(35,58,39,.22), 0 0 34px rgba(168,210,151,.22); }
-    .hero-image { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; image-rendering: auto; animation: city-drift 28s ease-in-out infinite alternate; transition: filter .5s ease; }
-    .hero:hover .hero-image { filter: brightness(1.045) saturate(1.06); }
-    .hero::before { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse 36% 45% at var(--light-x) var(--light-y), rgba(228,255,211,.22), transparent 100%), linear-gradient(90deg, rgba(15,29,19,.76) 0%, rgba(15,29,19,.48) 39%, rgba(15,29,19,.02) 82%), linear-gradient(0deg, rgba(13,25,17,.82) 0%, rgba(13,25,17,.12) 55%, rgba(13,25,17,.05) 100%); }
-    .hero::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 1px 0 rgba(255,255,255,.54), inset 0 -1px 0 rgba(0,0,0,.12); }
-    .hero-content { width: min(720px, 100%); padding: clamp(30px, 6vw, 72px); animation: rise-in .85s cubic-bezier(.2,.7,.2,1) .08s both; }
-    .kicker { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid rgba(255,255,255,.38); border-radius: 999px; background: rgba(250,253,248,.16); color: #fff; font-size: 10px; letter-spacing: .11em; backdrop-filter: blur(18px) saturate(140%); box-shadow: inset 0 1px 0 rgba(255,255,255,.22); }
-    .kicker::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #a8e49c; box-shadow: 0 0 14px rgba(168,228,156,.8); }
-    h1 { margin: 18px 0 10px; max-width: 740px; color: #fff; font-size: clamp(46px, 7.5vw, 88px); letter-spacing: -.055em; line-height: 1.08; font-weight: 600; text-wrap: balance; text-shadow: 0 3px 32px rgba(0,0,0,.48); }
-    .hero-copy { max-width: 560px; margin: 0; color: rgba(255,255,255,.88); font-size: clamp(14px, 1.6vw, 16px); line-height: 1.85; text-shadow: 0 1px 14px rgba(0,0,0,.22); }
-    .hero-copy.is-streaming { animation: typing-glow 2.6s ease-in-out infinite alternate; }
-    .hero-copy.is-streaming::after { content: '▍'; display: inline-block; margin-left: 2px; color: #c5f0b9; animation: cursor-blink .85s steps(2, start) infinite; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 26px; }
-    .button { --light-x: 50%; --light-y: 50%; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 12px 19px; border: 1px solid transparent; border-radius: 999px; font-size: 13px; font-weight: 500; text-decoration: none; transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .25s ease; }
-    .button:hover { transform: translateY(-2px); }
-    .button span { display: inline-block; transition: transform .2s ease; }
-    .button:hover span { transform: translate(2px,-1px); }
-    .button-primary { background: #f7faf4; border-color: rgba(255,255,255,.8); color: #26392a; box-shadow: 0 8px 25px rgba(0,0,0,.18), inset 0 1px 0 #fff; }
-    .button-primary:hover { background: radial-gradient(ellipse 115% 150% at var(--light-x) var(--light-y), #fff 0%, #e9f5e4 70%, #dcebd8 100%); box-shadow: 0 10px 30px rgba(0,0,0,.2), 0 0 24px rgba(220,255,210,.24); }
-    .button-secondary { border-color: rgba(255,255,255,.43); background: rgba(246,250,245,.15); color: #fff; backdrop-filter: blur(18px) saturate(140%); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
-    .button-secondary:hover { border-color: rgba(255,255,255,.75); background: rgba(246,250,245,.25); box-shadow: 0 8px 25px rgba(0,0,0,.12); }
-    .button-discord { border-color: rgba(207,213,255,.32); background: rgba(77,88,160,.4); color: #fff; backdrop-filter: blur(18px) saturate(140%); box-shadow: inset 0 1px 0 rgba(255,255,255,.19); }
-    .button-discord:hover { border-color: rgba(224,228,255,.66); background: rgba(91,104,190,.58); box-shadow: 0 8px 25px rgba(25,28,74,.2), 0 0 20px rgba(127,139,255,.16); }
-    .button-discord svg { width: 17px; height: 17px; flex: none; }
-    .scene-toggle { position: absolute; top: 18px; right: 18px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; min-height: 39px; padding: 9px 14px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; color: #fff; background: rgba(246,250,245,.16); font: 500 11px 'Prompt', sans-serif; backdrop-filter: blur(18px) saturate(140%); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); cursor: pointer; transition: background .22s ease, border-color .22s ease, box-shadow .22s ease, transform .22s ease; }
-    .scene-toggle:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.78); background: rgba(246,250,245,.27); box-shadow: 0 0 22px rgba(225,255,215,.18); }
-    .scene-toggle-icon { color: #f5db99; font-size: 16px; line-height: 1; }
-    .hero[data-scene="night"] .hero-image { filter: brightness(.7) saturate(.82) hue-rotate(15deg); }
-    .hero[data-scene="night"]:hover .hero-image { filter: brightness(.76) saturate(.9) hue-rotate(15deg); }
-    .hero[data-scene="night"]::before { background: radial-gradient(ellipse 42% 45% at var(--light-x) var(--light-y), rgba(177,181,255,.2), transparent 100%), linear-gradient(90deg, rgba(10,12,24,.84) 0%, rgba(13,16,29,.5) 42%, rgba(15,18,35,.05) 80%), linear-gradient(0deg, rgba(10,12,24,.9) 0%, rgba(10,12,24,.2) 52%, rgba(10,12,24,.12) 100%); }
-    .server-panel { --light-x: 50%; --light-y: 50%; position: relative; margin-top: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.82); border-radius: 23px; background: linear-gradient(115deg, rgba(255,255,255,.84), rgba(247,250,246,.66) 58%, rgba(233,242,229,.75)); box-shadow: 0 14px 38px rgba(43,68,47,.08), inset 0 1px 0 #fff; backdrop-filter: blur(22px) saturate(135%); transition: border-color .35s ease, box-shadow .35s ease; }
-    .server-panel:hover { border-color: #fff; box-shadow: 0 18px 48px rgba(43,68,47,.12), inset 0 1px 0 #fff; }
-    .server-panel::before { content: ''; position: absolute; z-index: 0; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse 38% 90% at var(--light-x) var(--light-y), rgba(126,181,116,.12), transparent 100%); transition: opacity .35s ease; }
-    .server-panel:hover::before { opacity: 1; }
-    .server-panel::after { content: ''; position: absolute; z-index: 0; width: 250px; height: 250px; top: -145px; right: 7%; border-radius: 50%; background: rgba(127,184,116,.13); filter: blur(55px); pointer-events: none; animation: ambient-glow 9s ease-in-out infinite alternate; }
-    .server-bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 20px; border-bottom: 1px solid var(--line); color: #79837a; background: rgba(255,255,255,.28); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10px; letter-spacing: .1em; }
-    .server-bar-label { display: inline-flex; align-items: center; gap: 9px; }
-    .server-mark { width: 7px; height: 7px; border-radius: 50%; background: #69a66d; box-shadow: 0 0 12px rgba(93,165,100,.48); }
-    .edition-tag { padding: 5px 9px; border: 1px solid rgba(65,119,73,.16); border-radius: 999px; color: #4f8157; background: rgba(103,160,106,.08); }
-    .server-body { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 22px; padding: 23px 24px; }
-    .server-identity { display: flex; align-items: center; gap: 16px; min-width: 0; }
-    .server-cube { width: 54px; height: 54px; flex: none; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.9); border-radius: 16px; background: linear-gradient(145deg, #fff, #e6efe3); color: #4d8054; box-shadow: 0 7px 18px rgba(56,92,61,.1), inset 0 1px 0 #fff; }
-    .server-cube svg { width: 27px; height: 27px; }
-    .server-eyebrow { display: block; margin-bottom: 2px; color: #7b897a; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 9px; letter-spacing: .13em; }
-    .server-identity h2 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
-    .server-identity p { margin: 2px 0 0; color: var(--muted); font-size: 11px; }
-    .server-details { display: flex; align-items: stretch; gap: 0; border-left: 1px solid var(--line); }
-    .server-detail { min-width: 122px; padding: 3px 17px; border-right: 1px solid var(--line); }
-    .server-detail span { display: block; color: #7c877d; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 9px; letter-spacing: .1em; }
-    .server-detail strong { display: block; margin-top: 5px; color: #303c32; font-size: 12px; font-weight: 500; }
-    .server-copy { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; margin-top: 4px; padding: 0; border: 0; color: #303c32; background: transparent; font: 500 11px ui-monospace, SFMono-Regular, Consolas, monospace; white-space: nowrap; cursor: pointer; transition: color .18s ease, text-shadow .18s ease; }
-    .server-copy:hover, .server-copy:focus-visible { color: var(--accent); text-shadow: 0 0 12px rgba(104,158,105,.28); }
-    .server-copy svg { width: 13px; height: 13px; flex: none; color: var(--accent); }
-    .server-copy.is-copied { color: var(--accent); }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    .server-link { display: inline-flex; flex: none; align-items: center; gap: 10px; padding: 11px 15px; border: 1px solid rgba(255,255,255,.9); border-radius: 999px; color: #355b3b; background: rgba(255,255,255,.72); font-size: 11px; font-weight: 500; text-decoration: none; box-shadow: 0 4px 14px rgba(42,70,47,.07), inset 0 1px 0 #fff; transition: background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease; }
-    .server-link:hover { border-color: #fff; background: #fff; box-shadow: 0 7px 20px rgba(42,70,47,.12); transform: translateY(-1px); }
-    .explore { padding: 66px 0 76px; }
-    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
-    .section-head h2 { margin: 0; font-size: clamp(23px, 3vw, 31px); letter-spacing: -.035em; font-weight: 500; }
-    .section-head p { margin: 0 0 3px; color: var(--muted); font-size: 12px; }
-    .links-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .link-card { --light-x: 50%; --light-y: 50%; position: relative; display: flex; min-height: 164px; flex-direction: column; padding: 21px 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.88); border-radius: 22px; background: linear-gradient(145deg, rgba(255,255,255,.87), rgba(246,249,245,.64)); text-decoration: none; box-shadow: 0 8px 25px rgba(43,68,47,.055), inset 0 1px 0 #fff; transition: transform .22s ease, border-color .2s ease, background .2s ease, box-shadow .25s ease; }
-    .link-card::before { content: ''; position: absolute; z-index: 0; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse 62% 120% at var(--light-x) var(--light-y), rgba(133,187,122,.16), transparent 100%); transition: opacity .3s ease; }
-    .link-card > * { position: relative; z-index: 1; }
-    .link-card:hover { transform: translateY(-4px); border-color: #fff; background: linear-gradient(145deg, #fff, rgba(245,250,242,.9)); box-shadow: 0 18px 38px rgba(43,68,47,.12), 0 0 24px rgba(141,188,128,.1); }
-    .link-card:hover::before { opacity: 1; }
-    .link-top { display: flex; justify-content: space-between; align-items: center; color: #5e9365; }
-    .link-number { font-size: 10px; font-variant-numeric: tabular-nums; letter-spacing: .12em; }
-    .link-arrow { font-size: 18px; line-height: 1; }
-    .link-card .link-arrow { transition: transform .2s ease; }
-    .link-card:hover .link-arrow { transform: translate(2px,-2px); }
-    .link-card h3 { margin: auto 0 4px; padding-top: 20px; font-size: 16px; font-weight: 500; }
-    .link-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
-    .more-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 21px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-    .more-links a { color: #4b594d; text-decoration: none; }
-    .more-links a:hover { color: var(--accent); }
-    .more-links span { color: var(--accent); }
-    footer { border-top: 1px solid var(--line); color: #788178; font-size: 11px; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 18px; padding: 19px 0 24px; }
-    footer a { color: #526453; text-decoration: none; }
-    footer a:hover { color: var(--accent); }
-    :focus-visible { outline: 3px solid #78ad78; outline-offset: 4px; }
-    body[data-theme="night"] { --bg: #111813; --surface: rgba(31,40,33,.78); --ink: #edf3ec; --muted: #a2ada3; --line: rgba(229,241,229,.13); --accent: #a6d79a; --green: #7fbd81; background: radial-gradient(ellipse at 50% -12%, rgba(52,81,57,.5), transparent 44%), #111813; }
-    body[data-theme="night"] header { background: rgba(17,24,19,.48); border-bottom-color: rgba(231,242,229,.08); }
-    body[data-theme="night"] .brand small, body[data-theme="night"] .nav-links a { color: #bbc6bc; }
-    body[data-theme="night"] .nav-links a:hover { color: var(--accent); }
-    body[data-theme="night"] .nav-links .nav-cta { color: #142017; background: #a6d79a; border-color: rgba(255,255,255,.22); }
-    body[data-theme="night"] .nav-links .nav-cta:hover { color: #101911; background: #b8e5ad; }
-    body[data-theme="night"] .server-panel { border-color: rgba(226,241,225,.15); background: linear-gradient(115deg, rgba(36,48,38,.88), rgba(25,34,27,.9) 58%, rgba(34,48,36,.85)); box-shadow: 0 14px 38px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.07); }
-    body[data-theme="night"] .server-panel:hover { border-color: rgba(204,235,197,.32); }
-    body[data-theme="night"] .server-bar { color: #a7b5a8; background: rgba(12,19,14,.22); }
-    body[data-theme="night"] .edition-tag { border-color: rgba(166,215,154,.24); color: #b8e6ae; background: rgba(166,215,154,.08); }
-    body[data-theme="night"] .server-cube { border-color: rgba(224,240,222,.14); background: linear-gradient(145deg, #354438, #27342a); color: #b3e3a8; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 7px 18px rgba(0,0,0,.16); }
-    body[data-theme="night"] .server-eyebrow, body[data-theme="night"] .server-detail span { color: #a2b2a3; }
-    body[data-theme="night"] .server-detail strong, body[data-theme="night"] .server-copy { color: #edf3ec; }
-    body[data-theme="night"] .server-copy:hover, body[data-theme="night"] .server-copy:focus-visible { color: var(--accent); }
-    body[data-theme="night"] .server-link { border-color: rgba(222,240,220,.16); color: #e6f0e3; background: rgba(238,248,235,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
-    body[data-theme="night"] .server-link:hover { border-color: rgba(222,240,220,.32); background: rgba(238,248,235,.15); }
-    body[data-theme="night"] .section-head h2, body[data-theme="night"] .link-card h3 { color: var(--ink); }
-    body[data-theme="night"] .link-card { border-color: rgba(226,241,225,.13); background: linear-gradient(145deg, rgba(38,50,40,.86), rgba(28,38,30,.78)); box-shadow: 0 8px 25px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.055); }
-    body[data-theme="night"] .link-card:hover { border-color: rgba(201,231,193,.3); background: linear-gradient(145deg, rgba(48,65,50,.96), rgba(35,49,38,.94)); box-shadow: 0 18px 38px rgba(0,0,0,.2), 0 0 24px rgba(141,188,128,.08); }
-    body[data-theme="night"] .link-top, body[data-theme="night"] .link-card .link-top { color: #abd89f; }
-    body[data-theme="night"] .more-links a, body[data-theme="night"] footer a { color: #c5d0c5; }
-    body[data-theme="night"] footer { color: #a1ada2; }
-    @media (max-width: 720px) {
-      .wrap { width: min(100% - 30px, 540px); }
-      header { padding: 10px 0; }
-      .brand img { width: 36px; height: 36px; }
-      .nav-links { gap: 10px; }
-      .nav-links a:not(.nav-cta) { display: none; }
-      .nav-links .nav-cta { padding: 8px 12px; font-size: 12px; }
-      main { padding-top: 14px; }
-      .hero { min-height: 530px; border-radius: 24px; }
-      .hero-image { object-position: center; }
-      .hero::before { background: linear-gradient(0deg, rgba(12,17,11,.91) 0%, rgba(12,17,11,.63) 46%, rgba(12,17,11,.08) 100%); }
-      .hero-content { padding: 23px; }
-      .scene-toggle { top: 13px; right: 13px; min-height: 34px; padding: 7px 10px; }
-      .hero-copy { max-width: 440px; }
-      .server-bar { padding: 10px 13px; font-size: 9px; }
-      .server-body { grid-template-columns: 1fr; gap: 16px; padding: 17px 14px; }
-      .server-identity { gap: 12px; }
-      .server-cube { width: 46px; height: 46px; }
-      .server-identity h2 { font-size: 18px; }
-      .server-details { border-left: 0; border-top: 1px solid var(--line); padding-top: 12px; }
-      .server-detail { min-width: 0; flex: 1; padding: 0 10px; }
-      .server-detail:first-child { padding-left: 0; }
-      .server-detail:nth-child(2) { flex: 1.45; }
-      .server-copy { font-size: 9px; letter-spacing: -.04em; }
-      .server-link { justify-content: center; }
-      .explore { padding: 39px 0 50px; }
-      .section-head { align-items: start; flex-direction: column; gap: 4px; margin-bottom: 14px; }
-      .links-grid { grid-template-columns: 1fr; gap: 9px; }
-      .link-card { min-height: 118px; padding: 15px 16px; }
-      .link-card h3 { padding-top: 12px; }
-      .more-links { gap: 11px 17px; }
-      .footer-inner { flex-direction: column; gap: 6px; }
-    }
-    @media (min-width: 721px) and (max-width: 960px) {
-      .server-body { grid-template-columns: minmax(0, 1fr) auto; gap: 15px; padding: 19px; }
-      .server-details { grid-column: 1; grid-row: 2; }
-      .server-link { grid-column: 2; grid-row: 1 / span 2; }
-    }
-    .scroll-reveal { opacity: 1; transform: none; transition: opacity .82s cubic-bezier(.22,1,.36,1), transform .82s cubic-bezier(.22,1,.36,1); transition-delay: var(--reveal-delay, 0ms); will-change: opacity, transform; }
-    .motion-ready .scroll-reveal:not(.is-visible) { opacity: 0; transform: translateY(16px); }
-    .motion-ready .scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
-    .motion-ready .scroll-reveal:focus-within { opacity: 1; transform: none; }
-    @keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes city-drift { from { transform: scale(1); } to { transform: scale(1.035); } }
-    @keyframes ambient-glow { from { opacity: .55; transform: translate3d(-10px, 4px, 0) scale(.92); } to { opacity: 1; transform: translate3d(15px, 12px, 0) scale(1.08); } }
-    @keyframes typing-glow { from { text-shadow: 0 1px 12px rgba(0,0,0,.2), 0 0 0 rgba(197,240,185,0); } to { text-shadow: 0 1px 12px rgba(0,0,0,.2), 0 0 20px rgba(197,240,185,.32); } }
-    @keyframes cursor-blink { to { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition-duration: .01ms !important; }
-      .scroll-reveal, .motion-ready .scroll-reveal:not(.is-visible) { opacity: 1 !important; transform: none !important; }
-    }
-  </style>
+    <title>uNmINeD</title>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+    <!-- OpenLayers  -->
+    <link rel="stylesheet" type="text/css" href="lib/ol.css">
+    <script src="lib/ol.js"></script>
+
+    <!-- OpenLayers Context Menu -->
+    <link href="lib/ol-contextmenu.css" rel="stylesheet">
+    <script src="lib/ol-contextmenu.iife.js"></script>
+
+    <!-- Toastify -->
+    <script type="text/javascript" src="lib/toastify-js.js"></script>
+    <link rel="stylesheet" type="text/css" href="lib/toastify-js.min.css">
+
+
+    <!-- Map metadata generated by uNmINeD -->
+    <script type="text/javascript" src="unmined.map.properties.js"></script>
+    <script type="text/javascript" src="unmined.map.regions.js"></script>
+    <script type="text/javascript" src="unmined.map.players.js"></script>
+
+    <!-- Custom markers -->
+    <script type="text/javascript" src="custom.markers.js"></script>
+
+    <!-- uNmINeD JS and CSS -->
+    <script type="text/javascript" src="unmined.js"></script>
+    <link rel="stylesheet" type="text/css" href="index.css">
+        
+    </style>
+
 </head>
+
 <body>
-  <header>
-    <nav class="wrap nav" aria-label="เมนูหลัก">
-      <a class="brand" href="index.html" aria-label="Endtherstone หน้าแรก">
-        <img src="assets/images/channels4-profile-1-96x96.jpg" alt="">
-        <span>Endtherstone<small>เมืองปิ๊ใหม่ · Minecraft</small></span>
-      </a>
-      <div class="nav-links">
-        <a class="nav-cta" href="https://ezdn.app/endtherstone" target="_blank" rel="noopener noreferrer">บริจาค <span aria-hidden="true">↗</span></a>
-      </div>
-    </nav>
-  </header>
-  <main class="wrap">
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-image" src="assets/images/city-map-feature.webp" alt="ภาพแผนที่เมืองปิ๊ใหม่ มุมสูง เห็นถนน บ้าน สนาม และพื้นที่ริมน้ำ">
-      <div class="hero-content">
-        <div class="kicker">MINECRAFT SERVER · BEDROCK EDITION</div>
-        <h1 id="hero-title">เมืองปิ๊ใหม่</h1>
-        <p class="hero-copy" data-stream-copy aria-live="off">เมืองที่เติบโตจากไอเดียของทุกคน เดินสำรวจย่านต่าง ๆ ดูแผนที่เมือง หรือเข้ามาสร้างเรื่องราวของคุณด้วยกัน</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="joinserver.html">เข้าเล่นเซิร์ฟเวอร์ <span aria-hidden="true">↗</span></a>
-          <a class="button button-secondary" href="map.html">ดูแผนที่เมือง <span aria-hidden="true">→</span></a>
-          <a class="button button-discord" href="https://discord.gg/e69s6FrakP" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.7 5.3a18.3 18.3 0 0 0-4.5-1.4l-.6 1.2a16.9 16.9 0 0 0-5.2 0l-.6-1.2a18.3 18.3 0 0 0-4.5 1.4C1.5 9.5.7 13.6 1.1 17.6a18.5 18.5 0 0 0 5.5 2.8l1.2-1.9-1.8-.9.4-.3a13.2 13.2 0 0 0 11.2 0l.4.3-1.8.9 1.2 1.9a18.5 18.5 0 0 0 5.5-2.8c.5-4.6-.8-8.6-3.2-12.3ZM8.8 14.8c-1.1 0-2-.9-2-2.1s.9-2.1 2-2.1 2 .9 2 2.1-.9 2.1-2 2.1Zm6.4 0c-1.1 0-2-.9-2-2.1s.9-2.1 2-2.1 2 .9 2 2.1-.9 2.1-2 2.1Z"/></svg>เข้า Discord <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <button class="scene-toggle" type="button" data-scene-toggle aria-pressed="false" aria-label="เปลี่ยนภาพเมืองเป็นกลางคืน"><span class="scene-toggle-icon" data-scene-icon aria-hidden="true">☾</span><span data-scene-label>กลางคืน</span></button>
-    </section>
-    <section class="server-panel" aria-labelledby="server-title">
-      <div class="server-bar">
-        <span class="server-bar-label"><i class="server-mark" aria-hidden="true"></i> SERVER OVERVIEW</span>
-        <span class="edition-tag">BEDROCK EDITION</span>
-      </div>
-      <div class="server-body">
-        <div class="server-identity">
-          <div class="server-cube" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="m12 2.8 8 4.5v9.2l-8 4.7-8-4.7V7.3l8-4.5Z" stroke="currentColor" stroke-width="1.5"/><path d="m4.4 7.6 7.6 4.3 7.6-4.3M12 12v8.8M8 5.1l8.1 4.6" stroke="currentColor" stroke-width="1.3"/></svg>
-          </div>
-          <div><span class="server-eyebrow">WORLD / 01</span><h2 id="server-title">เมืองปิ๊ใหม่</h2><p>โลก Minecraft สำหรับเข้ามาสำรวจและสร้างด้วยกัน</p></div>
-        </div>
-        <div class="server-details" aria-label="ข้อมูลเซิร์ฟเวอร์">
-          <div class="server-detail"><span>PLATFORM</span><strong>Bedrock</strong></div>
-          <div class="server-detail"><span>SERVER ADDRESS</span><button class="server-copy" type="button" data-copy-ip="lr-realm.tun.ply.gg" aria-label="คัดลอกที่อยู่เซิร์ฟเวอร์ lr-realm.tun.ply.gg"><span>lr-realm.tun.ply.gg</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="2.5" width="8" height="9" rx="1.5" stroke="currentColor"/><path d="M10.5 13.5h-6a1 1 0 0 1-1-1v-7" stroke="currentColor" stroke-linecap="round"/></svg></button></div>
-        </div>
-        <a class="server-link" href="joinserver.html">ดูวิธีเชื่อมต่อ <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-    <section class="explore" aria-labelledby="explore-title">
-      <div class="section-head">
-        <h2 id="explore-title">เริ่มต้นบนเซิร์ฟเวอร์</h2>
-        <p>ข้อมูลเมืองและลิงก์สำคัญ รวมไว้ในที่เดียว</p>
-      </div>
-      <div class="links-grid">
-        <a class="link-card" href="joinserver.html">
-          <div class="link-top"><span class="link-number">01 / SERVER</span><span class="link-arrow" aria-hidden="true">↗</span></div>
-          <h3>เข้าเล่นเซิร์ฟเวอร์</h3>
-          <p>ดูวิธีเชื่อมต่อและคู่มือสำหรับผู้เล่นใหม่</p>
-        </a>
-        <a class="link-card" href="map.html">
-          <div class="link-top"><span class="link-number">02 / MAP</span><span class="link-arrow" aria-hidden="true">↗</span></div>
-          <h3>แผนที่เมือง</h3>
-          <p>มองหาถนน ย่าน และสถานที่ต่าง ๆ</p>
-        </a>
-        <a class="link-card" href="https://www.mediafire.com/file/zb531k0kkn51kkc/%25E0%25B9%2580%25E0%25B8%25A1%25E0%25B8%25B7%25E0%25B8%25AD%25E0%25B8%2587%25E0%25B8%259B%25E0%25B8%25B4%25E0%25B9%258A%25E0%25B9%2583%25E0%25B8%25AB%25E0%25B8%25A1%25E0%25B9%2588.mcworld/file" target="_blank" rel="noopener noreferrer">
-          <div class="link-top"><span class="link-number">03 / WORLD</span><span class="link-arrow" aria-hidden="true">↗</span></div>
-          <h3>ดาวน์โหลดโลก</h3>
-          <p>นำโลกเมืองปิ๊ใหม่ไปเปิดใน Minecraft</p>
-        </a>
-      </div>
-      <div class="more-links" aria-label="ลิงก์เพิ่มเติม">
-        <span>เพิ่มเติม</span>
-        <a href="page1.html">โปรเจกต์แผนที่ประเทศไทย <span aria-hidden="true">↗</span></a>
-        <a href="https://ezdn.app/endtherstone" target="_blank" rel="noopener noreferrer">สนับสนุนเมือง <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-  </main>
-  <footer>
-    <div class="wrap footer-inner"><span>© 2026 Endtherstone · เมืองปิ๊ใหม่</span><a href="https://tiktok.com/@endtherstone" target="_blank" rel="noopener noreferrer">ติดตาม Endtherstone ↗</a></div>
-  </footer>
-  <script>
-    (() => {
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduceMotion && 'IntersectionObserver' in window) {
-        const targets = document.querySelectorAll('header .brand, .nav-links, .hero, .server-panel, .section-head, .link-card, .more-links, footer');
-        targets.forEach(element => {
-          element.classList.add('scroll-reveal');
-          if (element.classList.contains('link-card')) {
-            const cardIndex = [...element.parentElement.children].indexOf(element);
-            element.style.setProperty('--reveal-delay', `${cardIndex * 90}ms`);
-          }
-        });
-        document.documentElement.classList.add('motion-ready');
+    <div id="map"></div>
 
-        const observer = new IntersectionObserver((entries, currentObserver) => {
-          entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('is-visible');
-            currentObserver.unobserve(entry.target);
-          });
-        }, { threshold: .08, rootMargin: '0px 0px -12px 0px' });
+    <script type="text/javascript">
 
-        targets.forEach(element => observer.observe(element));
-      }
+        document.title = UnminedMapProperties.worldName + " - " + document.title;
 
-      if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        document.querySelectorAll('.hero, .server-panel, .link-card, .button').forEach(element => {
-          element.addEventListener('pointermove', event => {
-            const bounds = element.getBoundingClientRect();
-            const x = ((event.clientX - bounds.left) / bounds.width) * 100;
-            const y = ((event.clientY - bounds.top) / bounds.height) * 100;
-            element.style.setProperty('--light-x', `${x}%`);
-            element.style.setProperty('--light-y', `${y}%`);
-          });
-        });
-      }
-
-      const hero = document.querySelector('.hero');
-      const streamCopy = document.querySelector('[data-stream-copy]');
-      if (streamCopy && !reduceMotion) {
-          const fullText = streamCopy.textContent.trim();
-          streamCopy.setAttribute('aria-label', fullText);
-          streamCopy.textContent = '';
-          streamCopy.classList.add('is-streaming');
-          const chunks = typeof Intl.Segmenter === 'function'
-            ? [...new Intl.Segmenter('th', { granularity: 'grapheme' }).segment(fullText)].map(part => part.segment)
-            : Array.from(fullText);
-          let chunkIndex = 0;
-          const writeNext = () => {
-            streamCopy.textContent += chunks.slice(chunkIndex, chunkIndex + 2).join('');
-            chunkIndex += 2;
-            if (chunkIndex < chunks.length) {
-              window.setTimeout(writeNext, 32);
-              return;
-            }
-            streamCopy.classList.remove('is-streaming');
-          };
-          window.setTimeout(writeNext, 480);
-      }
-      const sceneToggle = document.querySelector('[data-scene-toggle]');
-      sceneToggle.addEventListener('click', () => {
-        const isNight = hero.dataset.scene !== 'night';
-        hero.dataset.scene = isNight ? 'night' : 'day';
-        document.body.dataset.theme = isNight ? 'night' : 'day';
-        sceneToggle.setAttribute('aria-pressed', String(isNight));
-        sceneToggle.setAttribute('aria-label', `เปลี่ยนภาพเมืองเป็น${isNight ? 'กลางวัน' : 'กลางคืน'}`);
-        document.querySelector('[data-scene-icon]').textContent = isNight ? '☀' : '☾';
-        document.querySelector('[data-scene-label]').textContent = isNight ? 'กลางวัน' : 'กลางคืน';
-      });
-
-      const copyButton = document.querySelector('[data-copy-ip]');
-      const copyLabel = copyButton.querySelector('span');
-      const copyStatus = document.createElement('span');
-      copyStatus.className = 'sr-only';
-      copyStatus.setAttribute('aria-live', 'polite');
-      copyButton.after(copyStatus);
-      let copyTimer;
-
-      copyButton.addEventListener('click', async () => {
-        const ip = copyButton.dataset.copyIp;
-        let copied = false;
-        try {
-          await navigator.clipboard.writeText(ip);
-          copied = true;
-        } catch {
-          const field = document.createElement('textarea');
-          field.value = ip;
-          field.setAttribute('readonly', '');
-          field.style.position = 'fixed';
-          field.style.opacity = '0';
-          document.body.appendChild(field);
-          field.select();
-          copied = document.execCommand('copy');
-          field.remove();
+        if (UnminedCustomMarkers && UnminedCustomMarkers.isEnabled && UnminedCustomMarkers.markers) {
+            UnminedMapProperties.markers = UnminedMapProperties.markers.concat(UnminedCustomMarkers.markers);
+        }
+        
+        if (UnminedPlayers && UnminedPlayers.length > 0) {
+            UnminedMapProperties.playerMarkers = Unmined.createPlayerMarkers(UnminedPlayers);
         }
 
-        copyButton.classList.toggle('is-copied', copied);
-        copyLabel.textContent = copied ? 'คัดลอกแล้ว' : 'คัดลอกไม่ได้';
-        copyStatus.textContent = copied ? 'คัดลอก IP เซิร์ฟเวอร์แล้ว' : 'คัดลอกไม่สำเร็จ';
-        clearTimeout(copyTimer);
-        copyTimer = setTimeout(() => {
-          copyButton.classList.remove('is-copied');
-          copyLabel.textContent = ip;
-        }, 1800);
-      });
-    })();
-  </script>
+        const mapElement = document.getElementById('map');
+        const unmined = new Unmined(mapElement, UnminedMapProperties, UnminedRegions);
+
+
+    </script>
 </body>
+
 </html>
